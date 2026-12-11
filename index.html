@@ -2029,6 +2029,14 @@
   /* ===== iPad 5ª gen: Tablero escalado (mismas proporciones) ===== */
   :root { --k: 1; }
   html, body { overflow-x: hidden !important; overflow-y: auto !important; }
+  /* Pantalla principal (Tablero): sin scroll vertical. Las demás pestañas siguen con scroll. */
+  html:has(#mainPage:not(.hidden)),
+  html:has(#mainPage:not(.hidden)) body {
+    overflow-y: hidden !important;
+    overscroll-behavior: none;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
   body { padding: 2px 0 !important; }
   .app-header { display: none !important; }
   #mainPage .board-scroll {
