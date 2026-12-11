@@ -7764,8 +7764,10 @@ function buildHistorialTable() {
       menu.style.overflowY = 'auto';
       state = { td: td, sel: sel, pointerId: ev.pointerId, sticky: false, rect: rect };
     }
+    var lastPtrDown = 0;
     table.addEventListener('pointerdown', function(e) {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      lastPtrDown = Date.now();
+      if (e.pointerType === 'mouse' && e.button > 0) return;
       var td = e.target && e.target.closest ? e.target.closest('td') : null;
       if (!td) return;
       var sel = td.querySelector('select.cell-select, select.dormida-select');
@@ -7798,6 +7800,23 @@ function buildHistorialTable() {
     });
     document.addEventListener('pointercancel', function(e) {
       if (state && e.pointerType !== 'mouse') closeMenu();
+    });
+    // Respaldo para ratón/trackpad en iPad: si Safari no entrega pointerdown, el clic abre el menú
+    // (queda abierto y se elige con otro clic).
+    table.addEventListener('click', function(e) {
+      if (Date.now() - lastPtrDown < 1500) return;
+      var td = e.target && e.target.closest ? e.target.closest('td') : null;
+      if (!td) return;
+      var sel = td.querySelector('select.cell-select, select.dormida-select');
+      if (!sel) return;
+      openMenu(td, sel, e);
+      state.sticky = true;
+      e.__ddOpened = true;
+    });
+    document.addEventListener('click', function(e) {
+      if (!state || e.__ddOpened || Date.now() - lastPtrDown < 1500) return;
+      var opt = e.target && e.target.closest ? e.target.closest('.dd-opt') : null;
+      if (opt) choose(opt); else if (!e.target.closest('.dd-menu')) closeMenu();
     });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
   })();
