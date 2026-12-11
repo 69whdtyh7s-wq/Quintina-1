@@ -7774,17 +7774,16 @@ function buildHistorialTable() {
       openMenu(td, sel, e);
     });
     document.addEventListener('pointermove', function(e) {
-      if (!state || e.pointerId !== state.pointerId) return;
+      if (!state) return;
       highlight(optionAt(e.clientX, e.clientY));
     });
     document.addEventListener('pointerdown', function(e) {
       // Con el menú ya abierto (toque simple): tocar una opción la resalta
       if (!state || !state.sticky) return;
-      state.pointerId = e.pointerId;
       highlight(optionAt(e.clientX, e.clientY));
     });
     document.addEventListener('pointerup', function(e) {
-      if (!state || e.pointerId !== state.pointerId) return;
+      if (!state) return;
       var opt = optionAt(e.clientX, e.clientY);
       if (opt) { choose(opt); return; }
       var r = state.rect;
@@ -7798,7 +7797,7 @@ function buildHistorialTable() {
       closeMenu();
     });
     document.addEventListener('pointercancel', function(e) {
-      if (state && e.pointerId === state.pointerId) closeMenu();
+      if (state && e.pointerType !== 'mouse') closeMenu();
     });
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMenu(); });
   })();
