@@ -1216,6 +1216,20 @@
   .pts-bar-left { background: #c2c0b0; }
   .pts-bar-right { background: #3da0b5; }
 
+  /* iPhone: las columnas de las barras de puntos tienen el mismo ancho que
+     la barra (antes eran de 9px y la barra de 28px se salía por encima de
+     las columnas vecinas de la tabla). */
+  @media screen and (max-width: 619px) {
+    table.historial-table th.col-bar-header,
+    table.historial-table td.col-bar,
+    th.col-bar-header,
+    td.col-bar {
+      width: 28px !important;
+      min-width: 28px !important;
+      max-width: 28px !important;
+    }
+  }
+
 
 
   
