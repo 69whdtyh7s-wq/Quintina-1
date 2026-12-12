@@ -2016,6 +2016,17 @@
     border: 4px solid var(--ink) !important;
   }
 
+  /* iPhone: el tablero se escala con --k (≈0.7 en iPhone, ≈1.37 en iPad), pero
+     las líneas gruesas tenían grosor fijo y se veían demasiado gruesas.
+     Se escalan igual que en el iPad (que usa k≈1.37) para igualar su aspecto. */
+  @media screen and (max-width: 619px) {
+    .board-end { border-right: max(2px, calc(5px * var(--k) / 1.37)) solid var(--ink) !important; }
+    .thick-top th, .thick-top td { border-top: max(2px, calc(4px * var(--k) / 1.37)) solid var(--ink) !important; }
+    .thick-bottom th, .thick-bottom td { border-bottom: max(2px, calc(4px * var(--k) / 1.37)) solid var(--ink) !important; }
+    table.quintina { border: max(2px, calc(4px * var(--k) / 1.37)) solid var(--ink) !important; }
+    tr.gm-header-row th { border-top: max(2px, calc(4px * var(--k) / 1.37)) solid var(--ink) !important; }
+  }
+
 
   /* Barra de 4 botones en la primera casilla del tablero */
   th.title-cell.toolbar-cell {
